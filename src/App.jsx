@@ -13,7 +13,7 @@ const sitters = [
   { name: "Jonas", place: "Moers", image: "🐕", rating: "5.0", color: "#ff8aa1", lat: 51.4516, lng: 6.6408 },
   { name: "Lena", place: "Rheinberg", image: "🐩", rating: "4.8", color: "#77c6ff", lat: 51.5459, lng: 6.6006 },
   { name: "Sophie & Luna", place: "Neukirchen-Vluyn", image: "🦮", rating: "4.9", color: "#b9a8ff", lat: 51.4466, lng: 6.5486 },
-  { name: "Kata D.", place: "Alpen", image: "🐾", rating: "Demo", color: "#ffd84d", lat: 51.5775, lng: 6.5131, demo: true },
+  { name: "Katha D.", place: "Alpen", image: "🐾", rating: "Demo", color: "#ffd84d", lat: 51.5775, lng: 6.5131, demo: true },
 ];
 
 export default function App() {
