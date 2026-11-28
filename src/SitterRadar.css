@@ -1,0 +1,75 @@
+.radar-section { max-width: 1120px; margin: 0 auto; }
+.radar-layout { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: center; }
+
+.radar {
+  position: relative;
+  width: min(420px, 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #2f2a48 0%, #242037 70%);
+  box-shadow: 0 24px 60px rgba(36, 32, 55, .25), inset 0 0 0 6px #ffd84d;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.radar-ring { position: absolute; border: 1px solid rgba(255, 216, 77, .3); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.ring-1 { width: 31%; height: 31%; }
+.ring-2 { width: 62%; height: 62%; }
+.ring-3 { width: 92%; height: 92%; }
+.radar-axis { position: absolute; background: rgba(255, 216, 77, .18); }
+.axis-h { left: 4%; right: 4%; top: 50%; height: 1px; }
+.axis-v { top: 4%; bottom: 4%; left: 50%; width: 1px; }
+.radar-north { position: absolute; top: 3%; left: 50%; transform: translateX(-50%); color: #ffd84d; font-size: 11px; font-weight: 800; }
+
+.radar-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(255, 216, 77, 0) 0deg, rgba(255, 216, 77, 0) 300deg, rgba(255, 216, 77, .45) 360deg);
+  animation: radar-spin 4s linear infinite;
+  opacity: .5;
+}
+.radar.is-scanning .radar-sweep { animation-duration: 1.2s; opacity: 1; }
+.radar.is-found .radar-sweep { opacity: .8; }
+
+.radar-you {
+  position: absolute; top: 50%; left: 50%; width: 18px; height: 18px; border-radius: 50%;
+  background: #ff6c91; transform: translate(-50%, -50%); box-shadow: 0 0 0 4px rgba(255, 108, 145, .35);
+  z-index: 2;
+}
+.radar-you::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #ff6c91; animation: radar-pulse 2s ease-out infinite; }
+.radar-you span { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); color: white; font-size: 11px; font-weight: 800; }
+
+.radar-blip {
+  position: absolute; width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+  transform: translate(-50%, -50%) scale(0); border: 3px solid white;
+  animation: radar-pop .5s cubic-bezier(.34, 1.56, .64, 1) forwards;
+  z-index: 3;
+}
+.radar-range { position: absolute; bottom: 7%; left: 50%; transform: translateX(-50%); color: #ffd84d; font-size: 11px; font-weight: 800; background: rgba(36, 32, 55, .8); padding: 4px 10px; border-radius: 999px; }
+
+.radar-panel { flex: 1 1 320px; max-width: 460px; display: flex; flex-direction: column; gap: 20px; }
+.radar-status { font-size: 18px; line-height: 1.5; margin: 0; }
+.radar-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.radar-button { border: 0; border-radius: 999px; background: var(--ink); color: white; padding: 14px 22px; font-weight: 800; }
+.radar-button:disabled { opacity: .6; cursor: progress; }
+.radar-link { border: 0; background: none; padding: 8px 4px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; color: var(--ink); }
+.radar-button:focus-visible, .radar-link:focus-visible { outline: 3px solid #ff6c91; outline-offset: 3px; }
+
+.radar-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.radar-list li { display: flex; align-items: center; gap: 14px; background: white; border-radius: 18px; padding: 10px 16px 10px 10px; box-shadow: 0 4px 18px rgba(36, 32, 55, .08); }
+.radar-dot { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.radar-name { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.radar-name strong { font-family: "Fredoka", sans-serif; }
+.radar-name small { color: #767080; }
+.radar-distance { font-weight: 800; white-space: nowrap; }
+.radar-note { font-size: 13px; color: #767080; margin: 0; }
+
+@keyframes radar-spin { to { transform: rotate(360deg); } }
+@keyframes radar-pulse { from { transform: scale(1); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
+@keyframes radar-pop { to { transform: translate(-50%, -50%) scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-sweep, .radar-you::after { animation: none; }
+  .radar-blip { animation: none; transform: translate(-50%, -50%); }
+}
