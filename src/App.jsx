@@ -11,6 +11,7 @@ const sitters = [
   { name: "Mila & Bruno", place: "Berlin-Mitte", image: "🐶", rating: "4.9", color: "#ffd84d" },
   { name: "Jonas", place: "Prenzlauer Berg", image: "🐕", rating: "5.0", color: "#ff8aa1" },
   { name: "Lena", place: "Friedrichshain", image: "🐩", rating: "4.8", color: "#77c6ff" },
+  { name: "Sophie & Luna", place: "Kreuzberg", image: "🦮", rating: "4.9", color: "#b9a8ff" },
 ];
 
 export default function App() {
