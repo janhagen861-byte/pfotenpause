@@ -30,6 +30,7 @@ export default function App() {
           <a href="#sitters">Sitter</a>
           <a href="#radar">Radar</a>
           <a href="#reviews">Erfahrungen</a>
+          <a href="#host">Gastgeberin</a>
           <a className="nav-cta" href="#booking">Betreuung finden</a>
         </div>
       </nav>
@@ -73,7 +74,21 @@ export default function App() {
         <section className="booking" id="booking"><div><span>KEINE LEERE LEINE</span><h2>Bereit für den ersten Schnüffel?</h2><p>Sicher buchen. Liebevoll betreuen. Entspannt losziehen.</p></div><a href="mailto:hallo@pfotenpause.de">Jetzt Betreuung planen →</a></section>
 
         <section className="reviews" id="reviews"><blockquote>„Unsere Luna ist nach dem Kennenlernen sofort auf den Schoß gesprungen. Solch Vertrauen ist unbezahlbar.“</blockquote><p><strong>Sarah & Luna</strong> · zufriedene Kundschaft</p></section>
+
+        <section className="host" id="host" aria-labelledby="host-title">
+          <div className="host-avatar" aria-hidden="true">KD</div>
+          <div className="host-text">
+            <span>DEINE GASTGEBERIN</span>
+            <h2 id="host-title">Katharina Deinert</h2>
+            <p>Katharina ist die Gastgeberin von PfotenPause und deine Ansprechpartnerin für alle Fragen rund um die Betreuung deines Hundes in Kamp-Lintfort und Umgebung.</p>
+            <a href="mailto:hallo@pfotenpause.de">Katharina schreiben →</a>
+          </div>
+        </section>
       </main>
+
+      <footer className="footer">
+        <p>© {new Date().getFullYear()} PfotenPause · Gastgeberin: Katharina Deinert · Kamp-Lintfort</p>
+      </footer>
     </div>
   );
 }
