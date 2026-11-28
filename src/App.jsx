@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./App.css";
+import SitterRadar from "./SitterRadar";
 
 const services = [
   { icon: "🐕", title: "Tagesbetreuung", text: "Spiel, Kuschelzeit und Auslauf", price: "ab 25 €" },
@@ -8,10 +9,10 @@ const services = [
 ];
 
 const sitters = [
-  { name: "Mila & Bruno", place: "Berlin-Mitte", image: "🐶", rating: "4.9", color: "#ffd84d" },
-  { name: "Jonas", place: "Prenzlauer Berg", image: "🐕", rating: "5.0", color: "#ff8aa1" },
-  { name: "Lena", place: "Friedrichshain", image: "🐩", rating: "4.8", color: "#77c6ff" },
-  { name: "Sophie & Luna", place: "Kreuzberg", image: "🦮", rating: "4.9", color: "#b9a8ff" },
+  { name: "Mila & Bruno", place: "Kamp-Lintfort", image: "🐶", rating: "4.9", color: "#ffd84d", lat: 51.5088, lng: 6.5402 },
+  { name: "Jonas", place: "Moers", image: "🐕", rating: "5.0", color: "#ff8aa1", lat: 51.4516, lng: 6.6408 },
+  { name: "Lena", place: "Rheinberg", image: "🐩", rating: "4.8", color: "#77c6ff", lat: 51.5459, lng: 6.6006 },
+  { name: "Sophie & Luna", place: "Neukirchen-Vluyn", image: "🦮", rating: "4.9", color: "#b9a8ff", lat: 51.4466, lng: 6.5486 },
 ];
 
 export default function App() {
@@ -27,6 +28,7 @@ export default function App() {
         <div className={menuOpen ? "nav-links open" : "nav-links"}>
           <a href="#services">Angebot</a>
           <a href="#sitters">Sitter</a>
+          <a href="#radar">Radar</a>
           <a href="#reviews">Erfahrungen</a>
           <a className="nav-cta" href="#booking">Betreuung finden</a>
         </div>
@@ -35,11 +37,11 @@ export default function App() {
       <main id="top">
         <section className="hero">
           <div className="hero-content">
-            <span className="eyebrow">Berlin wartet auf dich 🐾</span>
+            <span className="eyebrow">Kamp-Lintfort wartet auf dich 🐾</span>
             <h1>Liebevolle Betreuung für deinen <em>Besten Freund.</em></h1>
             <p>Finde eine geprüfte Bezugsperson in deiner Nähe – für Gassi, Spiel & Kuschelzeit.</p>
             <form className="search-card" onSubmit={(event) => event.preventDefault()}>
-              <label><span>Ort</span><input type="text" placeholder="z. B. Berlin-Mitte" /></label>
+              <label><span>Ort</span><input type="text" placeholder="z. B. Kamp-Lintfort" /></label>
               <label><span>Ab wann</span><input type="date" /></label>
               <button type="submit">Sitter finden →</button>
             </form>
@@ -65,6 +67,8 @@ export default function App() {
             {sitters.map((sitter) => <article className="sitter-card" key={sitter.name}><div className="sitter-photo" style={{ background: sitter.color }}><span>{sitter.image}</span><b>★ {sitter.rating}</b></div><h3>{sitter.name}</h3><p>📍 {sitter.place}</p><button>Profil ansehen</button></article>)}
           </div>
         </section>
+
+        <SitterRadar sitters={sitters} />
 
         <section className="booking" id="booking"><div><span>KEINE LEERE LEINE</span><h2>Bereit für den ersten Schnüffel?</h2><p>Sicher buchen. Liebevoll betreuen. Entspannt losziehen.</p></div><a href="mailto:hallo@pfotenpause.de">Jetzt Betreuung planen →</a></section>
 
