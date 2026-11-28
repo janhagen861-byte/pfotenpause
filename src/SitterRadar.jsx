@@ -125,7 +125,7 @@ export default function SitterRadar({ sitters }) {
               {results.map((sitter) => (
                 <li key={sitter.name}>
                   <span className="radar-dot" style={{ background: sitter.color }} aria-hidden="true">{sitter.image}</span>
-                  <span className="radar-name"><strong>{sitter.name}</strong><small>{sitter.place} · {sitter.demo ? "Demo-Profil" : `★ ${sitter.rating}`}</small></span>
+                  <span className="radar-name"><strong>{sitter.name}</strong><small>{sitter.place} · {sitter.isNew ? "Neu" : `★ ${sitter.rating}`}</small></span>
                   <span className="radar-distance">{formatKm(sitter.distance)}</span>
                 </li>
               ))}
